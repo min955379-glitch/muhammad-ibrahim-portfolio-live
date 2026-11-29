@@ -13,6 +13,60 @@ float and the pixel contrast), `dom-rm.js` (markup and motion) and `probe6.js` (
 network); the round-5 files were not preserved in the sandbox, so round 6's three cover the
 same ground.
 
+## ROUND 7 — one final section, one tidy bar
+
+Two things, nothing else. The end of the page said the same thing twice — the contact band had
+the four icon buttons, the phone and the mail address, and the footer below it repeated the idea
+with its own headline, the same four icons again and a paragraph about how the page was built.
+And on a phone the bar spread its four parts across the whole row, so the two icon buttons
+floated in the middle with a wide gap on each side.
+
+| what | before | after, measured |
+|---|---|---|
+| The end of the page | `06 / CONTACT` band (78/96/128 px padding) + a 60 px-tall footer: headline "Let's build it.", a note about the build, a second row of the same four icons, then the copyright line | ONE night band: the head, one icon row, one phone + mail line, 48 px, a hairline, a 24 px strip with the mark + copyright on the left and "Back to top ↑" on the right |
+| Words a visitor does not need | "Reply time varies, so I do not promise one.", "The WhatsApp button opens a chat with the message started. My Fiverr profile keeps its rating and order details on Fiverr's side.", "Built by hand: static HTML, CSS and vanilla JS…" | all three sentences gone; the intro is the one line "One message is enough to start. Based in Abbottabad, Pakistan." |
+| Duplicate links | 4 icon buttons in the footer on top of the contact four (14 `.ib` on the page, 9 prefilled WhatsApp links, 33 outbound) | 4 in the section only (10 `.ib`, 8 WhatsApp, 30 outbound); the strip holds exactly one link: Back to top |
+| Contact band height | text ended ~200 px above a tall footer, the band 78–128 px of padding at the bottom | `#contact.band{padding:72px 0 48px}` at every width, and 48 px from the last line to the hairline; the document is 8 594 px at 1280, 227 px shorter than round 6 |
+| The bar | `.bar-in` was `justify-content:space-between` over four items: logo, links, icons, burger → the icons sat mid-row with 198 px of nothing on either side at 360 | one flex row, two ends: brand on the content edge, then `.nav{margin-left:auto}` and one `.bar-act` cluster (WhatsApp, GitHub, burger) with `gap:10px` |
+| The three actions | icons 48 px / radius 14 / fill .1, burger 48 px / radius 12 / border .26 / fill .08, gaps 8 px in the row and 2 px of stray margin | one box for all three: 48×48, radius 14, `1px solid rgba(243,237,225,.22)`, `rgba(243,237,225,.1)`, one hover (gold, ink to night, 1 px lift) and one day flip — measured gaps **10 px and 10 px**, equal |
+| Sheet alignment | `.nav-list{padding:8px 14px}` — its links started 2 px left of the page's content edge | `padding:8px var(--pad) 16px`: sheet links 16..304 at 320, 16..344 at 360, 20..370 at 390, 32..736 at 768 — the same edges as the sections |
+
+The arithmetic the layout rests on, so it can be checked instead of admired:
+
+- wrap at 320/360 is `100% − 2×16`, at 390–599 `− 2×20`, at 768 `− 2×32`, at 1280+ `1200 − 2×40`.
+  The bar uses the same `.wrap`, so its content edges are the sections' content edges: brand
+  left edge and the burger's right edge both measure a 0 px difference from them at all eight
+  widths (320, 360, 390, 412, 768, 1024, 1280, 1440).
+- the narrowest row: logo 48 + three 48 boxes + three 10 px gaps = **222 px of a 288 px row**,
+  one line, 66 px to spare. So nothing is dropped at 320: your "if they do not fit" condition
+  does not fire, and GitHub stays visible (it is also in the contact row, the hero and the sheet).
+  At 768, with the name back, the row needs 452 of 704.
+- bar height: 61 px below 768 and 65 px above = `--bar-h` 60 / 64 plus its 1 px hairline, and it
+  does not change when the sheet opens (measured at all five widths that have a burger).
+- the strip: 24 + max(38, 48) + 24 = 97 px on tablet and desktop; on a phone the two lines
+  stack centred and it is 145 px, both on one centre line (160/160 at 320, 180/180 at 360).
+- the contact icon row is one flex line at every width: 4 × 60 px + 3 × 10 at 320 (270 of 288),
+  4 × 64 + 3 × 14 from 360 up. Below 360 the phone number and the mail address become two lines
+  of one block, both starting at x16, so the 48 px link box never hangs below its own line.
+
+| Measured this round | Result |
+|---|---|
+| `check.js` | **0 fail / 101 pass** — the strip (one link, no icons, hairline, 24 px, 48 px back-to-top), the band's 72/48, the bar's one-cluster rules, the three actions' identical box, the sheet on `--pad`, and that the deleted headline/note/second icon row are absent from **both** files. Five of its round-6 assertions described the two-column contact band that round 7 replaced; they were rewritten to the new layout rather than deleted, and 24 new checks were added (82 → 101) |
+| `r7.js` (new) | **0 fail** at 320 / 360 / 390 / 412 / 768 / 1024 / 1280 / 1440 — every gap in the cluster (10, 10), both content edges (Δ0), one line at every width, sizes and radii identical, the burger's X, `aria-expanded` ⇄, Esc returning focus, the sheet's 6 links ≥ 48 px, the strip's geometry, "exactly one WhatsApp / Email / Fiverr / GitHub in the final section", the 48 px mail target, horizontal scroll 0, tap targets, and the ink of every new line against the ground it is painted on |
+| `round6.js` | **0 fail** — the round-6 work still holds: every head fills ≥93.8 % of its row at 1024–1920 with a 32–40 px gutter, About's columns end 23 px apart, the tiles and steps are level, no clipped text but the browser-bar mock, the float behaves, clicks leave the page where it is, and a reload at 2 600 px stays in the same section with `hash:""` |
+| `dom-rm.js` | **0 fail / 13 pass** — names, landmarks, one `<h1>`, skip link, `lang="en"`, every `#anchor` resolving, the scroll lock, and motion: `prefers-reduced-motion` → 0 animations, `lite` → nothing looping, no layout-property transition |
+| `probe6.js` | **0 fail / 23 pass** — 30 outbound links (bar 1 WA + 1 GH, hero, services ×5, contact) all `target=_blank` + `rel=noopener`, 8 prefilled WhatsApp messages, no Upwork / LinkedIn / socials, no price wording, no Hindi/Urdu, 27 `<img>`s decoded, the viewer still opens without moving the page, 0 console messages, 0 failed requests |
+| contrast | `.foot-legal` 6.64:1 (62 % ivory at 12 px on `#0B1220`), `.foot-top` 11.97:1, `.contact-nums` 11.98:1, the mail link 16.06:1, the bar's icon ink 11.64:1 on its own fill. The strip's copyright line is the quietest run on the page and it is above 4.5:1 |
+| behaviour | the strip's Back to top: 2 200 → 0 px in 720 ms, `hash:""`, and the floating arrow is off when it arrives; the scroll-spy still highlights **Contact** at the bottom of the page; a reload at 2 600 px came back at 2 600 px |
+| weights | `index.html` 52 997 B (was 54 626), `style.css` 46 687 B (< 60 KB), `script.js` 14 672 B (< 25 KB), 26 WebP + fonts → **636.4 KB** (< 750 KB) |
+| PNGs looked at | the bar closed at 320 / 360 / 390 / 412 / 768 / 1280 / 1440, the bar with the sheet open at 320 / 360 / 390 / 412 / 768, the hover state of the first action, and the whole end of the page (band + strip) at all eight widths — `.verify/shots/r7-*.png` |
+
+One fix the PNGs and the sweep found, not in the brief: with Back to top moved into a strip that
+sits only ~97 px above the bottom of the page, the floating arrow and the strip's own arrow
+overlapped in the corner at 360 and 1280. `paint()` used to wait until the footer link was 96 px
+from the bottom edge; it now watches `.foot` itself and steps out as soon as any of the strip is
+on screen (measured: `vis:"hidden"` at the foot at both widths).
+
 ## ROUND 6 — the columns face each other, and the arrow floats
 
 Three things, nothing else. On a PC screen the section headers, the *About* facts and the
@@ -68,14 +122,14 @@ the wording and the absence of prices are all as they were.
 | Fix | What it became, and how it was measured |
 |---|---|
 | MI monogram | One `<symbol id="mi-tile">` used by the bar (24 px), the hero card (48 px), the footer line (24 px) and `assets/favicon.svg` (993 B). Rounded square, a soft vertical gradient, one inner highlight, one drop shadow — the mirrored reflection under the hero mark is gone with its CSS. Rendered at 24, 48 and 120 px on ivory and on night, and the favicon at 16, 32 and 64, in one PNG, and looked at: `.verify/shots/mi-sizes.png` |
-| Icons instead of words | WhatsApp, GitHub and Fiverr are the official paths from Simple Icons 16.38.1 (CC0), inlined as four `<symbol>`s; the email mark is a drawn line envelope. No official green anywhere — the marks inherit ivory or gold. 14 icon buttons: bar 48 px, hero 56 (WhatsApp, gold) + 52, contact 64 ×4, footer 48. Measured: **0 under 48 px, 0 carrying words, 14 with `aria-label` and 14 with a `title`**, focus ring on the bar's WhatsApp button = `2px solid rgb(214, 164, 92)`. Every link is still a real link and every WhatsApp link still opens a prefilled English message |
+| Icons instead of words | WhatsApp, GitHub and Fiverr are the official paths from Simple Icons 16.38.1 (CC0), inlined as four `<symbol>`s; the email mark is a drawn line envelope. No official green anywhere — the marks inherit ivory or gold. 14 icon buttons: bar 48 px, hero 56 (WhatsApp, gold) + 52, contact 64 ×4, footer 48. *(round 7: ten, and the bar's are one cluster — see `## ROUND 7`.)* Measured: **0 under 48 px, 0 carrying words, 14 with `aria-label` and 14 with a `title`**, focus ring on the bar's WhatsApp button = `2px solid rgb(214, 164, 92)`. Every link is still a real link and every WhatsApp link still opens a prefilled English message |
 | The bar | The text pill is gone; the two icon buttons sit at the end of `.bar-in` (not inside `nav`, so they do not inherit the link styling). Measured 838 px of content in the row, so one row only starts at **920**, and the burger + sheet cover everything below it. Bar height 65 px at 1280/920/768 and 61 px at 360/600/700 — at 768 it used to wrap to 105 px |
 | Burger | Three 20×2 px lines that fold into an X while the sheet is open (measured `matrix(.707,.707,-.707,.707,0,6)` / `matrix(.4,0,0,1,0,0)` / the mirror of the first), `aria-expanded` true ⇄ false, label "Open menu" ⇄ "Close menu", sheet 323 px with the same 6 links at ≥ 48 px, Esc and an outside click close it, focus goes back to the button, `matchMedia` in the JS listens on the same 920 |
 | Device frames | Phone frames (8 px bezel, camera pill, two side buttons, one light edge, `cover` + top) for Mental Maths Practice and Street Food Empire; browser windows (three dots in ivory/gold/navy, a rounded pill with the deployed domain) for ReviewNudge, My English Practice and Blue Peak Store — their captures are portrait, so the windows are narrow "responsive view" ones. 26 slots: 9 phone, 13 browser, 3 extension, 1 wide panel. Measured: the two sides identical at 360/600/700/1280, the middle exactly 8 % larger on both axes (a `scale(1.08)` on its bottom edge, so its base and its shape stay with its neighbours), no tilt anywhere |
 | Four equal cards | `align-items:stretch` + `grid-auto-rows:1fr`, the media box a fixed `16/10` at the top, the description clamped to 3 lines, the buttons `margin-top:auto`. Heights 669.9 / 669.9 / 669.9 / 669.9 px at 1280 (media 546×341), 733.6 ×4 at 768 (662×414), 563.1 ×4 at 360 (302×227), and no leftover gap under the button row. The Fitness Pro caption that mentioned prices is gone |
 | One media system for the three | Fitness Pro: three `1.25` browser windows, `cover`, cropped from the left so a headline is never cut mid-word. Chat Bridge: a drawn toolbar strip with the extension icon, the three real popups hanging under it, `contain`, equal slots. DailyMB: the one screenshot that shows the app in the middle, and two coded SVG drawings of real README features (the five answers in Short mode, the 30-day history) in the same phone frame and the same box — each labelled "Illustration, not a screenshot", `role="img"` with the drawing described. DaemonCut keeps its "Concept artwork" label. Every frame in every row: same size, `cover` + `object-position:top`, one label under it on a shared line |
 | Five services | The "AI-assisted building" row deleted, the remaining five renumbered 01–05, each with its own prefilled message (5 unique of 5 measured). Heading "Five jobs people actually ask for", the hero counter reads 5, `check.js` and this file follow it |
-| Back to top | "Back to top" with an up arrow that bobs: `animation:bob 1.6s ease-in-out infinite`, transform-only keyframes, stopped by both `html.lite` and `prefers-reduced-motion`. Click: 5200 → 0 px with the URL still `…/index.html` (no `#top`); a reload at 3990 px stayed at 3990 px with `hash:""`; `history.scrollRestoration` is never mentioned in the JS, asserted |
+| Back to top | "Back to top" with an up arrow that bobs *(round 6 added the floating one, round 7 moved the footer's into a slim strip at the bottom of the contact band)*: `animation:bob 1.6s ease-in-out infinite`, transform-only keyframes, stopped by both `html.lite` and `prefers-reduced-motion`. Click: 5200 → 0 px with the URL still `…/index.html` (no `#top`); a reload at 3990 px stayed at 3990 px with `hash:""`; `history.scrollRestoration` is never mentioned in the JS, asserted |
 | Equal height | How-I-work steps 166 / 166 / 166 / 166 at 1280 (174 ×4 at 360), About facts 82.6 ×6 (68.6 ×6 at 360), contact icon buttons 64 ×4 (the Fiverr wordmark is 31 px against the line icons' 28 so the four read the same size), the four tiles and all ten stage rows as above |
 
 | Harness work | Result |
@@ -149,6 +203,10 @@ ivory band is invisible to a background-colour guess).
 - Real app screenshots contain the app's own colours (a green button inside ReviewNudge,
   green and red candles inside the trading card). The site's own palette has no green; no
   screenshot was recoloured to make that look tidier.
+- Round 7 deleted the sentence that explained the WhatsApp and Fiverr buttons ("The WhatsApp
+  button opens a chat with the message started. My Fiverr profile keeps its rating and order
+  details on Fiverr's side.") as builder/meta talk a visitor does not need. The Fiverr button
+  itself still carries `title="My Fiverr profile"`.
 - The Fiverr row says "My Fiverr profile" and points at the link from the original brief
   (`fiverr.com/paid_promotions?public_mode=true`). If that is not the profile address, the
   label should change or the link should be dropped. Not verified either way.

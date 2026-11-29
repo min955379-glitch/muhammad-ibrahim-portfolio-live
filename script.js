@@ -138,8 +138,9 @@
     }
     /* the floating arrow arrives past the first screen and steps out for the footer's own one */
     if (topBtn) {
-      var foot = doc.querySelector(".foot-top");
-      var clear = !foot || foot.getBoundingClientRect().top > (window.innerHeight || 0) - 96;
+      var foot = doc.querySelector(".foot");
+      /* the strip is only ~97 px tall: once any of it is on screen, its own arrow has the corner */
+      var clear = !foot || foot.getBoundingClientRect().top > (window.innerHeight || 0);
       var want = y > (window.innerHeight || 700) * 0.9 && clear;
       if (want !== topShown) { topShown = want; topBtn.classList.toggle("is-on", want); }
     }
