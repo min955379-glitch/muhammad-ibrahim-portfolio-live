@@ -62,7 +62,9 @@ b,strong{font-weight:600}
   -webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%);
   transition:background 220ms var(--ease-out),border-color 220ms var(--ease-out),color 220ms var(--ease-out)}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar{background:rgba(11,18,32,.96)}}
-.bar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:var(--bar-h)}
+/* one row, two ends: the brand on the content edge, the links and the actions pushed right
+   as a group, so nothing floats in the middle of the bar */
+.bar-in{display:flex;align-items:center;min-height:var(--bar-h)}
 .brand{display:flex;align-items:center;gap:10px;min-height:48px;color:var(--n-ivory);text-decoration:none}
 .mi-defs{position:absolute;width:0;height:0;overflow:hidden}
 /* one tile at three sizes: navy face, one inner highlight, one soft shadow. no reflection. */
@@ -72,12 +74,13 @@ b,strong{font-weight:600}
 .bar.is-day .mi{filter:drop-shadow(0 2px 5px rgba(16,26,46,.2))}
 .brand-name{font-weight:600;letter-spacing:-.01em;font-size:.9375rem}
 .brand-role{display:none}
-.nav{display:flex;align-items:center;gap:2px}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav-list{display:flex;align-items:center;gap:2px}
 .menu-btn{display:none;align-items:center;justify-content:center;width:48px;height:48px;padding:0;
   border-radius:12px;border:1px solid rgba(243,237,225,.26);background:rgba(243,237,225,.08);color:var(--n-ivory);
   cursor:pointer;transition:background-color 140ms linear,border-color 140ms linear}
-.menu-btn:hover{background:rgba(243,237,225,.16)}
+/* the cluster: three boxes, one size, one radius, one border, one fill, 10 px apart */
+.bar-act{display:flex;align-items:center;gap:10px;margin-left:10px}
 /* three lines into an X: the same three, only transformed */
 .burger{position:relative;display:block;width:20px;height:14px}
 .burger i{position:absolute;left:0;right:0;display:block;height:2px;border-radius:2px;background:currentColor;
@@ -119,24 +122,24 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .ib-row-lg{gap:14px}
 .ib-row-lg .ib-main{width:64px;height:64px}
 .ib-row-lg .ib-main svg{width:28px;height:28px}
-.ib-bar{margin-left:2px}
-.ib-bar .ib{width:48px;height:48px;border-radius:14px;background:rgba(243,237,225,.1)}
+.ib-bar{gap:10px}
+.ib-bar .ib,.bar-act .menu-btn{width:48px;height:48px;border-radius:14px;border:1px solid rgba(243,237,225,.22);background:rgba(243,237,225,.1);
+  transition:background-color 160ms linear,color 160ms linear,border-color 160ms linear,transform 160ms var(--ease-out)}
+.bar-act .ib:hover,.bar-act .menu-btn:hover{background:var(--n-gold);border-color:transparent;color:var(--night);transform:translateY(-1px)}
 .ib-bar .ib svg{width:19px;height:19px}
 .ib-bar .ib .ic-fi{width:24px;height:24px}
-.ib-ft{background:transparent;border-color:rgba(243,237,225,.22)}
-.ib-ft:hover{background:var(--n-gold);color:var(--night)}
 .bar.is-day{background:rgba(246,241,231,.86);border-bottom-color:var(--line);color:var(--ink)}
 .bar.is-day .brand,.bar.is-day .nav a{color:var(--ink-2)}
-.bar-in > .ib-bar a.ib{background:rgba(243,237,225,.1);color:var(--n-ivory)}
-.bar.is-day .bar-in > .ib-bar a.ib{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
-.bar.is-day .bar-in > .ib-bar a.ib:hover,.bar.is-day a.ib-main:hover{background:var(--n-gold);border-color:transparent;color:var(--night)}
+.bar-act .ib,.bar-act .menu-btn{color:var(--n-ivory)}
+.bar.is-day .bar-act .ib,.bar.is-day .bar-act .menu-btn{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.bar.is-day .bar-act .ib:hover,.bar.is-day .bar-act .menu-btn:hover,.bar.is-day a.ib-main:hover{background:var(--n-gold);border-color:transparent;color:var(--night)}
 .bar.is-day a.ib-main{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
 /* the WhatsApp pill stands on gold, not on the bar's ground: its ink stays solid both ways */
-.bar.is-day .nav a.nav-wa,.bar.is-day .nav a.nav-wa:hover{color:var(--night)}
 .bar.is-day .brand-name{color:var(--ink)}
 .bar.is-day .nav a:hover,.bar.is-day .nav a.is-now{color:var(--ink)}
 .bar.is-day .menu-btn{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
-@media (max-width:479px){.brand-name{display:none}.brand{width:48px;justify-content:center;gap:0}}
+/* below 480 the name goes and the mark stands on the content edge, in a 48 px target */
+@media (max-width:479px){.brand-name{display:none}.brand{width:48px;justify-content:flex-start;gap:0}}
 /* ---------- buttons ---------- */
 .btn{--btn-bg:var(--surface);--btn-fg:var(--ink);--btn-bd:var(--line-2);
   display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;
@@ -240,7 +243,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .stage :focus-visible{outline:2px solid var(--n-ivory);outline-offset:2px}
 .stage-note{flex:0 0 auto;text-align:center;margin:8px 0 2px;z-index:2;
   font-family:var(--font-mono);font-size:.6875rem;line-height:1.45;letter-spacing:.04em;color:rgba(243,237,225,.78)}
-.work-media,.work-meta,.tile,.tile-b,.svc-body,.col-text,.facts,.grid-2>*,.stage,.row,.dev,.dev img,.illo,.diagram{min-width:0}
+.work-media,.work-meta,.tile,.tile-b,.svc-body,.col-text,.facts,.grid-2>*,.stage,.row,.dev,.dev img,.diagram{min-width:0}
 .dev{position:relative;display:flex;flex-direction:column;width:auto;height:88%;max-width:100%;min-width:0;min-height:0;
   aspect-ratio:var(--ar,.5);margin:0;padding:0;text-decoration:none;color:inherit;
   transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
@@ -309,18 +312,6 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .flat .scr{background:none;flex:0 1 auto}
 .flat .scr img{height:100%;object-fit:contain;border-radius:12px;
   box-shadow:0 18px 30px -22px rgba(0,0,0,.9),inset 0 0 0 1px rgba(243,237,225,.14)}
-/* a drawing of a feature: the same frame, the same size, and it says what it is */
-.illo{display:block;width:100%;height:100%}
-.illo .bg{fill:#101B2F}
-.illo .card{fill:rgba(243,237,225,.07)}
-.illo .t1{fill:rgba(243,237,225,.66)}
-.illo .t2{fill:rgba(243,237,225,.34)}
-.illo .ln{fill:rgba(243,237,225,.26)}
-.illo .ln.s{fill:rgba(243,237,225,.16)}
-.illo .an,.illo .on{fill:var(--n-gold)}
-.illo .off{fill:rgba(243,237,225,.2)}
-.illo .miss{fill:rgba(243,237,225,.09);stroke:rgba(243,237,225,.22);stroke-width:1}
-.illo .rule{fill:rgba(243,237,225,.16)}
 .diagram{width:100%;height:100%;display:grid;align-items:center;padding:4px;color:var(--n-ivory)}
 .diagram svg{width:100%;height:auto;color:rgba(243,237,225,.8)}
 .ico-card{display:grid;place-items:center;gap:10px;width:100%;height:100%;min-height:0;
@@ -399,7 +390,8 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .svc-go::after{content:"";position:absolute;inset:0;z-index:2}
 .svc-go:focus-visible{outline-offset:-4px}
 @media (min-width:900px){
-  .services li{flex-wrap:nowrap;gap:26px}
+  .services li{flex-wrap:nowrap;gap:26px;align-items:center}
+  .svc-idx{padding-top:0}
   .svc-body{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:36px;align-items:start}
   .svc-body p{margin-top:1px}
   .svc-go{padding:10px 0 10px 10px;white-space:nowrap}
@@ -421,25 +413,53 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .facts .mono{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 .facts b{font-size:.9375rem;font-weight:600;letter-spacing:-.005em}
 /* ---------- 06 · contact ---------- */
-.band-contact{padding-bottom:70px}
+/* the section and the strip below it are one dark ground: 72 above, 48 to the strip */
+#contact.band{padding:72px 0 48px}
 .band-contact .shead h2{color:var(--n-ivory)}
 .band-contact .sintro{color:rgba(243,237,225,.8)}
 .contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .contact-cta{margin-top:8px}
 .contact-cta .ib{box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
-.contact-nums{margin-top:20px;font-size:.8125rem;letter-spacing:.06em;color:rgba(243,237,225,.86)}
-.contact-note{margin-top:6px;font-size:.8125rem;line-height:1.6;color:rgba(243,237,225,.78);max-width:48ch}
+/* the one line under the icons: a real 48 px target for the address, and the phone
+   number on the same baseline, without the line growing a block of padding around it */
+.contact-nums{margin-top:14px;min-height:48px;display:flex;flex-wrap:wrap;align-items:center;
+  gap:0 6px;font-size:.8125rem;letter-spacing:.06em;color:rgba(243,237,225,.86)}
+.contact-nums a{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:var(--n-ivory);text-decoration:underline}
+.contact-nums a:hover{text-decoration-color:var(--n-gold)}
+.contact-nums a:focus-visible{outline:2px solid var(--n-gold);outline-offset:2px}
+/* 320 px: the two do not share a line, so they become two lines of one block instead of a
+   phone number with an address hanging below it at its own centre */
+@media (max-width:359.98px){
+  .contact-nums{flex-direction:column;align-items:flex-start;gap:0;min-height:0}
+  /* four buttons still fit on one line at 320 once the box is 60 and the gap 10 */
+  .ib-row-lg{gap:10px}
+  .ib-row-lg .ib,.ib-row-lg .ib-main,.ib-row-lg .ib-xl{width:60px;height:60px}
+}
+/* ---------- back to top, the one you can reach ---------- */
+/* the footer has its own, but you have to be at the bottom of the page to press it, so the
+   page also carries a fixed arrow that arrives once the first screen is behind you */
+.totop{position:fixed;right:var(--pad);bottom:18px;z-index:38;display:grid;place-items:center;
+  width:52px;height:52px;border-radius:50%;background:var(--night-2);color:var(--n-ivory);
+  border:1px solid rgba(243,237,225,.24);box-shadow:0 16px 34px -20px rgba(8,16,28,.9);
+  opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none;text-decoration:none;
+  transition:transform 220ms var(--ease-out),opacity 180ms linear,visibility 0s 180ms}
+.totop.is-on{opacity:1;visibility:visible;transform:none;pointer-events:auto;
+  transition:transform 220ms var(--ease-out),opacity 180ms linear,visibility 0s}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.totop:hover{background:#1B2C4B;border-color:rgba(243,237,225,.42)}
+.totop:focus-visible{outline:2px solid var(--n-gold);outline-offset:3px}
+/* it never sits on top of the menu sheet or an open screenshot */
+body.menu-open .totop,body.lb-open .totop{opacity:0;visibility:hidden;pointer-events:none}
+html.lite .totop{transition:none}
 /* ---------- footer ---------- */
-.foot{background:var(--night);color:rgba(243,237,225,.86);padding:60px 0 54px;border-top:1px solid rgba(243,237,225,.16)}
-.foot-in{display:grid;gap:14px}
-.foot-big{font-family:var(--font-display);font-weight:600;font-size:clamp(1.85rem,5.4vw,3.4rem);
-  line-height:1.04;letter-spacing:-.036em;color:var(--n-ivory);max-width:24ch}
-.foot-note{font-size:.9375rem;line-height:1.6;color:rgba(243,237,225,.7);max-width:60ch}
-.foot-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
-.foot-links a{display:inline-flex;align-items:center;gap:9px;min-height:48px;color:rgba(243,237,225,.86);text-decoration:none;
-  font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.06em;transition:color 140ms linear}
-.foot-links a:hover{color:var(--n-gold)}
-.foot-top{padding:0 6px}
+/* the slim strip: one hairline, one line of content, 24 px of air */
+.foot{background:var(--night);color:rgba(243,237,225,.86);padding:24px 0;border-top:1px solid rgba(243,237,225,.16)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.foot-top{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 6px;color:rgba(243,237,225,.86);
+  text-decoration:none;font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.06em;transition:color 140ms linear}
+.foot-top:hover{color:var(--n-gold)}
+.foot-top:focus-visible{outline:2px solid var(--n-gold);outline-offset:3px}
 .foot-top .mi{width:24px;height:24px}
 .foot-top .bob{width:18px;height:18px;flex:0 0 auto;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -466,7 +486,7 @@ body.lb-open{overflow:hidden}
   /* the links go inline at 920, where the row has room for them and the two icon buttons */
   :root{--pad:32px;--bar-h:64px}
   .band{padding:96px 0;scroll-margin-top:calc(var(--bar-h) + 14px)}
-  .shead{margin-bottom:38px}
+  .shead{margin-bottom:38px;max-width:none}
   .brand-role{display:inline;font-size:.6875rem;letter-spacing:.14em;color:rgba(243,237,225,.82);
     border-left:1px solid rgba(243,237,225,.24);padding-left:12px}
   .bar.is-day .brand-role{color:var(--ink-2);border-left-color:var(--line-2)}
@@ -480,19 +500,24 @@ body.lb-open{overflow:hidden}
   .services li{gap:16px 22px}
   .how{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .how li{padding:16px}
-  .tiles-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;border-top:0}
-  .foot-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;column-gap:40px}
-  .foot-links{grid-column:2;justify-self:end;text-align:right}
-  .foot-legal{grid-column:1/-1}
 }
 /* ---------- 1280 ---------- */
 @media (min-width:1024px){
   .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  /* ---- the section header: two columns that face each other, not one that trails off ---- */
+  .shead{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30ch);
+    column-gap:40px;align-items:end}
+  .shead .num{grid-column:1/-1}
+  .shead .sintro{grid-column:2;justify-self:end;margin-top:0}
+  /* About has no intro line, so its title takes the whole row instead of half of it */
+  #about .shead h2{grid-column:1/-1}
+  /* ---- 05 · about: the facts are a column pair, not a stack of pairs ---- */
   /* one measure for every stage: equal columns, so the box inside is equal too */
   .work-item,.work-rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;padding-top:64px;align-items:center}
   .work-rev .work-media{order:2}
   .two-col{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:start}
-  .facts li{grid-template-columns:104px minmax(0,1fr);align-items:baseline;gap:16px}
+  .facts li{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:baseline;
+    gap:0 18px;padding:2px 0 16px}
   .hero-in{grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);align-items:end;gap:52px}
   .hero-card{padding:24px}
   .proof{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -511,6 +536,8 @@ body.lb-open{overflow:hidden}
   .how{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .how li{padding:16px}
   .how p{max-width:34ch}
+  .shead{column-gap:56px;grid-template-columns:minmax(0,1fr) minmax(0,34ch)}
+  .totop{width:56px;height:56px;right:28px;bottom:26px}
 }
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference){
@@ -582,6 +609,7 @@ html.lite .bob{animation:none}
   .progress{display:none}
   .reveal,.name .word,.name .w-in,.shead .num,.shead h2,.shead .sintro{opacity:1;transform:none;animation:none!important}
   .dev,.dev img,.tile,.how li{transition:none!important}
+  .totop,.totop.is-on{transition:none!important}
 }
 /* ---------- small phones ---------- */
 /* under 920 the row never fits: the sheet and its button cover every one of those widths */
@@ -590,6 +618,7 @@ html.lite .bob{animation:none}
   /* the section links fold into a sheet under the bar: same links, same anchors */ .nav-list{position:fixed;left:0;right:0;top:var(--bar-h);z-index:39;display:grid;gap:2px; padding:8px 14px 16px;background:#0B1220;border-bottom:1px solid rgba(243,237,225,.16); transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none} body.menu-open .nav-list{transform:none;opacity:1;visibility:visible;pointer-events:auto} /* the bar's backdrop-filter group eats the background of anything that spills out of thebar's own box, so the sheet gets a solid bar while it is open */ body.menu-open .bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0B1220} @media (prefers-reduced-motion: no-preference){ .nav-list{transition:transform 240ms var(--ease-out),opacity 160ms linear,visibility 0s 240ms} body.menu-open .nav-list{transition:transform 240ms var(--ease-out),opacity 160ms linear,visibility 0s} } body.menu-open .nav-list a{display:flex;width:100%;min-height:48px;padding:0 12px;border-radius:9px; font-size:1rem;color:rgba(243,237,225,.86);background:rgba(243,237,225,.06)} body.menu-open .nav-list a:active,body.menu-open .nav-list a:focus-visible{background:rgba(243,237,225,.12)} body.menu-open .nav-list a.is-now{color:var(--n-ivory);background:rgba(243,237,225,.1)} body.menu-open .nav-list a::after{display:none}
 }
 @media (max-width:599px){
+  .foot-in{flex-direction:column;justify-content:center;text-align:center}
   .services li{padding:20px 0}
   .svc-go{flex:1 0 100%;padding:0;margin-top:6px}
   .tile{padding:12px}
@@ -616,7 +645,14 @@ html.lite .bob{animation:none}
   .dev-bar{justify-content:center}
 }
 
-/* one row of bar: measured 838 px of brand + six links + two icon buttons + gaps */
+/* one row of bar: measured 838 px of brand + six links + two icon buttons + gaps.
+   at the narrowest phone measured: 48 + 3*48 + three 10 px gaps = 222 of a 288 px row,
+   so all three actions stay visible at 320 and nothing has to be dropped. */
 @media (min-width:920px){
   .nav a{display:inline-flex}
+}
+/* the sheet is the bar's own list, so it inherits the bar's row height and follows the
+   page's left and right padding: its links start where the sections' text starts */
+@media (max-width:919.98px){
+  .nav-list{padding:8px var(--pad) 16px}
 }
