@@ -15,7 +15,7 @@
   var conn = navigator.connection || {};
   /* data-saver, very low memory or a 2g link = lite mode. core count is NOT used:
      cheap phones report plenty of cores. */
-  var poor = !!conn.saveData || (conn.deviceMemory || 8) <= 2 ||
+  var poor = !!conn.saveData || (navigator.deviceMemory || 8) <= 2 ||
              conn.effectiveType === "slow-2g" || conn.effectiveType === "2g";
   var lite = reduced || coarse || poor;
   var fine = !lite && mq("(hover: hover)") && mq("(pointer: fine)");
@@ -62,13 +62,14 @@
     }
     /* Esc closes it, and Tab stays inside the sheet while it is open */
     doc.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menuOpen()) { closeMenu(true); }
-    });
-    navEl.addEventListener("keydown", function (e) {
-      if (e.key !== "Tab" || !menuOpen() || menuLinks.length < 2) { return; }
-      var first = menuLinks[0], last = menuLinks[menuLinks.length - 1];
-      if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (!menuOpen()) { return; }
+      if (e.key === "Escape") { closeMenu(true); return; }
+      if (e.key !== "Tab") { return; }
+      var items = [menuBtn].concat(menuLinks);
+      e.preventDefault();
+      var idx = items.indexOf(doc.activeElement);
+      var next = idx === -1 ? (e.shiftKey ? items.length - 1 : 0) : (idx + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
     });
     /* wide enough for the inline row? then the sheet has nothing to do */
     var mqWide = window.matchMedia("(min-width: 920px)");
@@ -90,6 +91,7 @@
   /* ---------- one scroll handler: progress line, bar colour, section highlight ---------- */
   var prog = doc.getElementById("progress");
   var topBtn = doc.querySelector(".totop"), topShown = false;
+  var footEl = doc.querySelector(".foot");
   var barEl = doc.querySelector(".bar");
   var heroEl = doc.querySelector(".hero");
   var navLinks = [].slice.call(doc.querySelectorAll('.nav a[href^="#"]'));
@@ -138,9 +140,8 @@
     }
     /* the floating arrow arrives past the first screen and steps out for the footer's own one */
     if (topBtn) {
-      var foot = doc.querySelector(".foot");
       /* the strip is only ~97 px tall: once any of it is on screen, its own arrow has the corner */
-      var clear = !foot || foot.getBoundingClientRect().top > (window.innerHeight || 0);
+      var clear = !footEl || footEl.getBoundingClientRect().top > (window.innerHeight || 0);
       var want = y > (window.innerHeight || 700) * 0.9 && clear;
       if (want !== topShown) { topShown = want; topBtn.classList.toggle("is-on", want); }
     }
@@ -151,7 +152,7 @@
   measure(); paint();
 
   /* ---------- one-shot reveal, short stagger inside a group ---------- */
-  var revealables = [].slice.call(doc.querySelectorAll(".reveal"));
+  var revealables = [].slice.call(doc.querySelectorAll(".reveal, .shead"));
   var canObserve = typeof window.IntersectionObserver === "function";
   if (lite || !canObserve || !revealables.length) {
     revealables.forEach(function (el) { el.classList.add("in"); });
@@ -162,10 +163,12 @@
       }
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     revealables.forEach(function (el) {
-      var box = el.parentElement, idx = 0;
-      if (box) {
-        for (var i = 0; i < box.children.length; i++) if (box.children[i] === el) { idx = i; break; }
-        if (idx < 6) el.style.transitionDelay = (idx * 45) + "ms";
+      if (el.classList.contains("reveal")) {
+        var box = el.parentElement, idx = 0;
+        if (box) {
+          for (var i = 0; i < box.children.length; i++) if (box.children[i] === el) { idx = i; break; }
+          if (idx < 6) el.style.transitionDelay = (idx * 45) + "ms";
+        }
       }
       io.observe(el);
     });
@@ -204,9 +207,16 @@
   var lbX = lb ? lb.querySelector(".lb-x") : null;
   var opener = null;
 
-  function lbOpen(href, alt, cap, from) {
+  function lbOpen(href, alt, cap, from, w, h) {
     if (!lb || !lbImg) return;
     opener = from || null;
+    if (w && h) {
+      lbImg.setAttribute("width", w);
+      lbImg.setAttribute("height", h);
+    } else {
+      lbImg.removeAttribute("width");
+      lbImg.removeAttribute("height");
+    }
     lbImg.src = href;
     lbImg.alt = alt || "Screenshot, shown full size";
     if (lbCap) lbCap.textContent = cap || "";
@@ -218,7 +228,12 @@
     if (!lb || lb.hidden) return;
     lb.hidden = true;
     doc.body.classList.remove("lb-open");
-    if (lbImg) { lbImg.removeAttribute("src"); lbImg.alt = ""; }
+    if (lbImg) {
+      lbImg.removeAttribute("src");
+      lbImg.removeAttribute("width");
+      lbImg.removeAttribute("height");
+      lbImg.alt = "";
+    }
     if (opener && opener.focus) opener.focus({ preventScroll: true });
     opener = null;
   }
@@ -230,7 +245,9 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   /* middle/cmd-click still opens the file */
       e.preventDefault();
       var img = a.querySelector("img");
-      lbOpen(a.getAttribute("href"), img ? img.getAttribute("alt") : "", a.getAttribute("data-cap"), a);
+      var w = img ? img.getAttribute("width") : null;
+      var h = img ? img.getAttribute("height") : null;
+      lbOpen(a.getAttribute("href"), img ? img.getAttribute("alt") : "", a.getAttribute("data-cap"), a, w, h);
     });
     lb.addEventListener("click", function (e) {
       if (e.target.closest("[data-lb-close]")) lbClose();
@@ -257,6 +274,11 @@
     ring.appendChild(lbl);
     doc.body.appendChild(dot); doc.body.appendChild(ring);
 
+    var moveSpot = function (cx, cy) {
+      if (!heroEl || !spot) return;
+      var r = heroEl.getBoundingClientRect();
+      spot.style.transform = "translate3d(" + (cx - r.left).toFixed(1) + "px," + (cy - r.top).toFixed(1) + "px,0)";
+    };
     var x = -100, y = -100, rx = -100, ry = -100, moving = false, idle = 0;
     var loop = function () {
       rx += (x - rx) * 0.22; ry += (y - ry) * 0.22;
@@ -268,14 +290,19 @@
       x = e.clientX; y = e.clientY;
       doc.body.classList.add("cur-on");
       dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-      if (spot) spot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+      if (heroEl && heroEl.classList.contains("is-live")) moveSpot(x, y);
       if (!moving) { moving = true; rAF(loop); }
       window.clearTimeout(idle);
       idle = window.setTimeout(function () { doc.body.classList.remove("cur-on"); }, 2400);
     }, { passive: true });
 
     if (heroEl && spot) {
-      heroEl.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") heroEl.classList.add("is-live"); });
+      heroEl.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "touch") {
+          heroEl.classList.add("is-live");
+          moveSpot(e.clientX, e.clientY);
+        }
+      });
       heroEl.addEventListener("pointerleave", function () { heroEl.classList.remove("is-live"); });
     }
     doc.addEventListener("pointerover", function (e) {

@@ -25,11 +25,11 @@
 <link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 </head>
 <body id="top">
 
-<!-- one monogram, drawn once: the bar, the hero card, the footer and /assets/favicon.svg all use it -->
+<!-- one monogram, drawn once: the bar, the hero card and the footer all use it -->
 <svg class="mi-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>
 <linearGradient id="miFace" x1="20" y1="4" x2="80" y2="96" gradientUnits="userSpaceOnUse">
 <stop offset="0" stop-color="#2C4470"/><stop offset=".56" stop-color="#1B2C4B"/><stop offset="1" stop-color="#0D1728"/>
@@ -104,16 +104,23 @@
 
     </div>
 
-    <!-- one glass card: what I build. the monogram under it is mirrored, not recoloured -->
-    <aside class="glass hero-card" aria-label="What I build">
-      <svg class="mi mi-lg" aria-hidden="true" focusable="false"><use href="#mi-tile"/></svg>
-      <p class="hc-t">What I build</p>
-      <ul class="build-list">
-        <li>Websites and landing pages</li>
-        <li>Web apps with sign-in and a database</li>
-        <li>Android apps in React Native and Godot</li>
-        <li>Thumbnails and short product clips</li>
-      </ul>
+    <!-- one glass card: portrait + what I build -->
+    <aside class="glass hero-card" aria-label="Muhammad Ibrahim — what I build">
+      <div class="hero-photo">
+        <img src="/images/ibrahim-portrait.webp" width="864" height="1013" alt="Portrait of Muhammad Ibrahim" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-card-body">
+        <div class="hc-head">
+          <svg class="mi" aria-hidden="true" focusable="false"><use href="#mi-tile"/></svg>
+          <p class="hc-t">What I build</p>
+        </div>
+        <ul class="build-list">
+          <li>Websites and landing pages</li>
+          <li>Web apps with sign-in and a database</li>
+          <li>Android apps in React Native and Godot</li>
+          <li>Thumbnails and short product clips</li>
+        </ul>
+      </div>
     </aside>
   </div>
 
@@ -140,19 +147,19 @@
         <div class="work-media">          <div class="stage" data-glow="cyan">
             <div class="row">
               <span class="slot">
-                <a class="dev win r59" href="/images/reviewnudge-2.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59" href="/images/reviewnudge-2.webp" data-cap="ReviewNudge — one-tap review page">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">review-nudge-alpha.vercel.app</span></span>
                   <span class="scr"><img src="/images/reviewnudge-2.webp" width="420" height="700" alt="The one-tap review page on a phone screen" loading="lazy"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev win r59 dev-mid" href="/images/reviewnudge-1.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59 dev-mid" href="/images/reviewnudge-1.webp" data-cap="ReviewNudge — review request email">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">review-nudge-alpha.vercel.app</span></span>
                   <span class="scr"><img src="/images/reviewnudge-1.webp" width="420" height="700" alt="The review request email as it appears on a phone screen" loading="lazy"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev win r59" href="/images/reviewnudge-3.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59" href="/images/reviewnudge-3.webp" data-cap="ReviewNudge — thank-you screen">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">review-nudge-alpha.vercel.app</span></span>
                   <span class="scr"><img src="/images/reviewnudge-3.webp" width="420" height="700" alt="The thank-you screen after a review is sent" loading="lazy"></span>
                 </a>
@@ -170,7 +177,7 @@
           <p class="status">Phases 1&ndash;5 built and deployed. Not yet verified against live Supabase and Resend, so it is not launched.</p>
           <p class="work-links">
             <a class="btn btn-primary btn-sm" href="https://review-nudge-alpha.vercel.app" rel="noopener" target="_blank">View live</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/ReviewNudge-Alpha" rel="noopener" target="_blank">GitHub</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/ReviewNudge" rel="noopener" target="_blank">GitHub</a>
           </p>
         </div>
       </li>
@@ -179,21 +186,21 @@
         <div class="work-media">          <div class="stage" data-glow="gold">
             <div class="row">
               <span class="slot">
-                <a class="dev phone r50" href="/images/mental-maths-quiz-feedback.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev phone r50" href="/images/mental-maths-quiz-feedback.webp" data-cap="Mental Maths Practice — quiz feedback &amp; streak">
                   <span class="cam" aria-hidden="true"></span>
                   <span class="scr"><img src="/images/mental-maths-quiz-feedback.webp" width="420" height="855" alt="A quiz question answered, with feedback and streak shown" loading="lazy"></span>
                   <span class="hm" aria-hidden="true"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev phone r50 dev-mid" href="/images/mental-maths-dashboard-continue.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev phone r50 dev-mid" href="/images/mental-maths-dashboard-continue.webp" data-cap="Mental Maths Practice — dashboard continue card">
                   <span class="cam" aria-hidden="true"></span>
                   <span class="scr"><img src="/images/mental-maths-dashboard-continue.webp" width="420" height="855" alt="Mental Maths Practice dashboard showing the continue card" loading="lazy"></span>
                   <span class="hm" aria-hidden="true"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev phone r50" href="/images/mental-maths-quiz-skip-button.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev phone r50" href="/images/mental-maths-quiz-skip-button.webp" data-cap="Mental Maths Practice — practice screen with skip">
                   <span class="cam" aria-hidden="true"></span>
                   <span class="scr"><img src="/images/mental-maths-quiz-skip-button.webp" width="420" height="855" alt="The practice screen with a skip option" loading="lazy"></span>
                   <span class="hm" aria-hidden="true"></span>
@@ -211,7 +218,7 @@
           <p class="built"><span class="lbl mono">Built with</span>Expo and React Native. Every question and every screen went through my own check.</p>
           <p class="status">73 tests green. Release APK and AAB built; not on Google Play yet.</p>
           <p class="work-links">
-            <a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/Mental-Maths-Practice" rel="noopener" target="_blank">View project</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/Mental-Maths-Practice-" rel="noopener" target="_blank">View project</a>
           </p>
         </div>
       </li>
@@ -220,19 +227,19 @@
         <div class="work-media">          <div class="stage" data-glow="indigo">
             <div class="row">
               <span class="slot">
-                <a class="dev win r59" href="/images/english-practice-2.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59" href="/images/english-practice-2.webp" data-cap="My English Practice — word practice card">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">my-english-practice-three.vercel.app</span></span>
                   <span class="scr"><img src="/images/english-practice-2.webp" width="420" height="700" alt="A practice card showing a word and its example sentence" loading="lazy"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev win r59 dev-mid" href="/images/english-practice-1.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59 dev-mid" href="/images/english-practice-1.webp" data-cap="My English Practice — level cards home screen">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">my-english-practice-three.vercel.app</span></span>
                   <span class="scr"><img src="/images/english-practice-1.webp" width="420" height="700" alt="The English practice home screen with the level cards" loading="lazy"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev win r59" href="/images/english-practice-3.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59" href="/images/english-practice-3.webp" data-cap="My English Practice — progress by level">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">my-english-practice-three.vercel.app</span></span>
                   <span class="scr"><img src="/images/english-practice-3.webp" width="420" height="700" alt="The progress screen listing results by level" loading="lazy"></span>
                 </a>
@@ -259,21 +266,21 @@
         <div class="work-media">          <div class="stage" data-glow="gold">
             <div class="row">
               <span class="slot">
-                <a class="dev phone r57" href="/images/street-food-2.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev phone r57" href="/images/street-food-2.webp" data-cap="Street Food Empire — order tickets &amp; cook queue">
                   <span class="cam" aria-hidden="true"></span>
                   <span class="scr"><img src="/images/street-food-2.webp" width="420" height="746" alt="The busy order tickets and cook queue screen" loading="lazy"></span>
                   <span class="hm" aria-hidden="true"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev phone r57 dev-mid" href="/images/street-food-1.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev phone r57 dev-mid" href="/images/street-food-1.webp" data-cap="Street Food Empire — stall counter">
                   <span class="cam" aria-hidden="true"></span>
                   <span class="scr"><img src="/images/street-food-1.webp" width="420" height="746" alt="The game screen showing the street food stall counter" loading="lazy"></span>
                   <span class="hm" aria-hidden="true"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev phone r57" href="/images/street-food-3.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev phone r57" href="/images/street-food-3.webp" data-cap="Street Food Empire — end-of-shift summary">
                   <span class="cam" aria-hidden="true"></span>
                   <span class="scr"><img src="/images/street-food-3.webp" width="420" height="746" alt="The end-of-shift summary screen" loading="lazy"></span>
                   <span class="hm" aria-hidden="true"></span>
@@ -300,19 +307,19 @@
         <div class="work-media">          <div class="stage" data-glow="indigo">
             <div class="row">
               <span class="slot">
-                <a class="dev win r59" href="/images/bluepeak-store-2.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59" href="/images/bluepeak-store-2.webp" data-cap="Blue Peak Store — catalogue grid">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">blue-peak-store.vercel.app</span></span>
                   <span class="scr"><img src="/images/bluepeak-store-2.webp" width="420" height="700" alt="The Blue Peak Store catalogue grid on a phone" loading="lazy"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev win r59 dev-mid" href="/images/bluepeak-store-1.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59 dev-mid" href="/images/bluepeak-store-1.webp" data-cap="Blue Peak Store — product page">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">blue-peak-store.vercel.app</span></span>
                   <span class="scr"><img src="/images/bluepeak-store-1.webp" width="420" height="700" alt="A Blue Peak Store product page on a phone" loading="lazy"></span>
                 </a>
               </span>
               <span class="slot">
-                <a class="dev win r59" href="/images/bluepeak-store-3.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+                <a class="dev win r59" href="/images/bluepeak-store-3.webp" data-cap="Blue Peak Store — shopping bag">
                   <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">blue-peak-store.vercel.app</span></span>
                   <span class="scr"><img src="/images/bluepeak-store-3.webp" width="420" height="700" alt="The bag screen of the store with the items listed" loading="lazy"></span>
                 </a>
@@ -339,7 +346,7 @@
         <div class="work-media">          <div class="stage stage-one" data-glow="indigo">
             <div class="row">
             <span class="slot">
-              <a class="dev win r190 dev-wide" href="/images/bluepeak-og.webp" data-cap="Real screenshot, taken by me. Tap one to see it full size.">
+              <a class="dev win r190 dev-wide" href="/images/bluepeak-og.webp" data-cap="BluePeak Terminal — project preview card (live app behind sign-in)">
                 <span class="dev-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">bluepeak-terminal.vercel.app</span></span>
                 <span class="scr"><img src="/images/bluepeak-og.webp" width="900" height="473" alt="The crypto terminal dashboard shown inside a browser window" loading="lazy"></span>
               </a>
@@ -368,8 +375,8 @@
 <!-- ============ MARQUEE ============ -->
 <section class="mq" aria-label="Tools I use">
   <p class="mq-row">
-    <span>TypeScript</span><span aria-hidden="true">/</span><span>Next.js 16</span><span aria-hidden="true">/</span><span>React 19</span><span aria-hidden="true">/</span><span>Supabase</span><span aria-hidden="true">/</span><span>Node</span><span aria-hidden="true">/</span><span>Expo</span><span aria-hidden="true">/</span><span>React Native</span><span aria-hidden="true">/</span><span>Godot</span><span aria-hidden="true">/</span><span>Drizzle</span><span aria-hidden="true">/</span><span>Resend</span><span aria-hidden="true">/</span>
-    <span aria-hidden="true">TypeScript</span><span aria-hidden="true">/</span><span aria-hidden="true">Next.js 16</span><span aria-hidden="true">/</span><span aria-hidden="true">React 19</span><span aria-hidden="true">/</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">/</span><span aria-hidden="true">Node</span><span aria-hidden="true">/</span><span aria-hidden="true">Expo</span><span aria-hidden="true">/</span><span aria-hidden="true">React Native</span><span aria-hidden="true">/</span><span aria-hidden="true">Godot</span><span aria-hidden="true">/</span><span aria-hidden="true">Drizzle</span><span aria-hidden="true">/</span><span aria-hidden="true">Resend</span><span aria-hidden="true">/</span>
+    <span>TypeScript</span><span class="mq-sep" aria-hidden="true">/</span><span>Next.js 16</span><span class="mq-sep" aria-hidden="true">/</span><span>React 19</span><span class="mq-sep" aria-hidden="true">/</span><span>Supabase</span><span class="mq-sep" aria-hidden="true">/</span><span>Node</span><span class="mq-sep" aria-hidden="true">/</span><span>Expo</span><span class="mq-sep" aria-hidden="true">/</span><span>React Native</span><span class="mq-sep" aria-hidden="true">/</span><span>Godot</span><span class="mq-sep" aria-hidden="true">/</span><span>Drizzle</span><span class="mq-sep" aria-hidden="true">/</span><span>Resend</span><span class="mq-sep" aria-hidden="true">/</span>
+    <span aria-hidden="true">TypeScript</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">Next.js 16</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">React 19</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">Supabase</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">Node</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">Expo</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">React Native</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">Godot</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">Drizzle</span><span class="mq-sep" aria-hidden="true">/</span><span aria-hidden="true">Resend</span><span class="mq-sep" aria-hidden="true">/</span>
   </p>
 </section>
 
@@ -436,7 +443,10 @@
           <p class="tile-d">A gym landing page for a local club: the class timetable on one screen, membership cards, and a WhatsApp enquiry button instead of a form. Prices stay off the page, as the owner asked.</p>
           <ul class="tags" role="list"><li>HTML</li><li>CSS</li><li>Vanilla JS</li><li>Responsive</li></ul>
           <p class="tile-row"><span class="status ok">Live, built for a real club.</span></p>
-          <p class="tile-row tile-btns"><a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/Fitness-Pro" rel="noopener" target="_blank">GitHub</a></p>
+          <p class="tile-row tile-btns">
+            <a class="btn btn-primary btn-sm" href="https://fitness-pro-kappa.vercel.app" rel="noopener" target="_blank">View live</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/Fitness-pro-" rel="noopener" target="_blank">GitHub</a>
+          </p>
         </div>
       </article>
 
@@ -465,14 +475,14 @@
               <span class="cap mono">Run</span>
             </span>
           </div>
-          <p class="stage-note">Real screenshots of my own extension popup, taken by me. The strip above each one is drawn.</p>
+          <p class="stage-note">Real screenshots of my extension popup. Tap one to see it full size.</p>
         </div>
         <div class="tile-b">
           <h3 class="work-title">Chat Bridge</h3>
           <p class="tile-d">A Chrome extension that carries one AI chat's reply into another chat tab and back, so two models can work on the same task in a loop. You set the markers, the round limit and the timeout. With the optional helper switched off, which is how I keep it, nothing leaves the browser.</p>
           <ul class="tags" role="list"><li>JavaScript</li><li>Chrome APIs</li><li>Manifest V3</li></ul>
           <p class="tile-row"><span class="status">Built for my own browser. Not published.</span></p>
-          <p class="tile-row tile-btns"><a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/Chat-Bridge" rel="noopener" target="_blank">GitHub</a></p>
+          <p class="tile-row tile-btns"><a class="btn btn-ghost btn-sm" href="https://github.com/min955379-glitch/Chat-Bridge-Best-for-Arena-Ai" rel="noopener" target="_blank">GitHub</a></p>
         </div>
       </article>
 
@@ -480,7 +490,7 @@
         <div class="stage" data-glow="indigo">
           <div class="row">
             <span class="slot">
-              <a class="dev phone r48" href="/images/dailymb-1.webp" data-cap="Streak, day by day">
+              <a class="dev phone r55" href="/images/dailymb-1.webp" data-cap="Streak, day by day">
                 <span class="cam" aria-hidden="true"></span>
                 <span class="scr"><img src="/images/dailymb-1.webp" width="460" height="969" alt="The streak screen: no days claimed yet, the five reward chips from 25 MB to 125 MB, and the claim checkbox" loading="lazy"></span>
                 <span class="hm" aria-hidden="true"></span>
@@ -488,7 +498,7 @@
               <span class="cap mono">Streak, day by day</span>
             </span>
             <span class="slot">
-              <a class="dev phone r48 dev-mid" href="/images/dailymb-2.webp" data-cap="Today, full mode">
+              <a class="dev phone r55 dev-mid" href="/images/dailymb-2.webp" data-cap="Today, full mode">
                 <span class="cam" aria-hidden="true"></span>
                 <span class="scr"><img src="/images/dailymb-2.webp" width="460" height="969" alt="The app screen listing today's five quiz questions with their answers, with the tab bar below" loading="lazy"></span>
                 <span class="hm" aria-hidden="true"></span>
@@ -496,7 +506,7 @@
               <span class="cap mono">Today, full mode</span>
             </span>
             <span class="slot">
-              <a class="dev phone r48" href="/images/dailymb-3.webp" data-cap="Settings">
+              <a class="dev phone r55" href="/images/dailymb-3.webp" data-cap="Settings">
                 <span class="cam" aria-hidden="true"></span>
                 <span class="scr"><img src="/images/dailymb-3.webp" width="460" height="969" alt="The settings screen: notification time chips, the second reminder switch, the answer mode and the theme" loading="lazy"></span>
                 <span class="hm" aria-hidden="true"></span>
@@ -504,7 +514,7 @@
               <span class="cap mono">Settings</span>
             </span>
           </div>
-          <p class="stage-note">Real screenshots from the app on my phone, taken by me. The Streak and Settings pages are short, so the app&rsquo;s own background continues under them.</p>
+          <p class="stage-note">Real screenshots from the app on my phone. Tap one to see it full size.</p>
         </div>
         <div class="tile-b">
           <h3 class="work-title">DailyMB</h3>
@@ -529,7 +539,8 @@
     <ol class="services" role="list">
       <li class="reveal"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20v-4M16 20v-4"/></svg></span><span class="svc-idx mono">01</span><div class="svc-body"><h3>Landing &amp; business pages</h3><p>A fast, clean page for your shop, clinic or service. Mobile-first, WhatsApp button on it, ready for your own domain.</p></div><a class="svc-go" href="https://wa.me/923485581969?text=Hello%20Ibrahim%2C%20I%20saw%20your%20portfolio.%20I%20need%20a%20page%20for%20my%20business.%20Can%20we%20talk%3F" rel="noopener" target="_blank" data-cursor="Ask"><span class="mono">Ask on WhatsApp</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a></li>
       <li class="reveal"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 6h16M4 18h16"/></svg></span><span class="svc-idx mono">02</span><div class="svc-body"><h3>Web apps</h3><p>Pages that hold data: sign-in, dashboards, records, admin screens. Built in React or plain HTML, with a real database behind them.</p></div><a class="svc-go" href="https://wa.me/923485581969?text=Hello%20Ibrahim%2C%20I%20saw%20your%20portfolio.%20I%20need%20a%20web%20app%20with%20sign-in%20and%20a%20database.%20Can%20we%20talk%3F" rel="noopener" target="_blank" data-cursor="Ask"><span class="mono">Ask on WhatsApp</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a></li>
-      <li class="reveal"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M10 5h4M9 18h6"/></svg></span><span class="svc-idx mono">03</span><div class="svc-body"><h3>Mobile apps</h3><p>Android apps in React Native or Godot, built and packaged for you. Store-listing help included; the listing fee stays yours.</p></div><a class="svc-go" href="https://wa.me/923485581969?text=Hello%20Ibrahim%2C%20I%20saw%20your%20portfolio.%20I%20need%20an%20Android%20app%20built.%20Can%20we%20talk%3F" rel="noopener" target="_blank" data-cursor="Ask"><span class="mono">Ask on WhatsApp</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a></li>      <li class="reveal"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18.5" cy="15.5" r="3.5"/></svg></span><span class="svc-idx mono">04</span><div class="svc-body"><h3>Fix &amp; improve</h3><p>Slow page, broken layout, mobile overflow, ugly form? I take what you already have and make it faster and cleaner.</p></div><a class="svc-go" href="https://wa.me/923485581969?text=Hello%20Ibrahim%2C%20I%20saw%20your%20portfolio.%20My%20site%20is%20slow%20or%20broken%20on%20mobile.%20Can%20you%20help%3F" rel="noopener" target="_blank" data-cursor="Ask"><span class="mono">Ask on WhatsApp</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a></li>
+      <li class="reveal"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M10 5h4M9 18h6"/></svg></span><span class="svc-idx mono">03</span><div class="svc-body"><h3>Mobile apps</h3><p>Android apps in React Native or Godot, built and packaged for you. Store-listing help included; the listing fee stays yours.</p></div><a class="svc-go" href="https://wa.me/923485581969?text=Hello%20Ibrahim%2C%20I%20saw%20your%20portfolio.%20I%20need%20an%20Android%20app%20built.%20Can%20we%20talk%3F" rel="noopener" target="_blank" data-cursor="Ask"><span class="mono">Ask on WhatsApp</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a></li>
+      <li class="reveal"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18.5" cy="15.5" r="3.5"/></svg></span><span class="svc-idx mono">04</span><div class="svc-body"><h3>Fix &amp; improve</h3><p>Slow page, broken layout, mobile overflow, ugly form? I take what you already have and make it faster and cleaner.</p></div><a class="svc-go" href="https://wa.me/923485581969?text=Hello%20Ibrahim%2C%20I%20saw%20your%20portfolio.%20My%20site%20is%20slow%20or%20broken%20on%20mobile.%20Can%20you%20help%3F" rel="noopener" target="_blank" data-cursor="Ask"><span class="mono">Ask on WhatsApp</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a></li>
       <li class="reveal"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-4 2.5 3L16 9l1 6"/></svg></span><span class="svc-idx mono">05</span><div class="svc-body"><h3>Product visuals</h3><p>Thumbnails, ad stills, short AI-made product clips. I gather the parts, then cut and grade the final file myself.</p></div><a class="svc-go" href="https://wa.me/923485581969?text=Hello%20Ibrahim%2C%20I%20saw%20your%20portfolio.%20I%20need%20thumbnails%20and%20a%20short%20product%20clip.%20Can%20we%20talk%3F" rel="noopener" target="_blank" data-cursor="Ask"><span class="mono">Ask on WhatsApp</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a></li>
     </ol>
   </div>
@@ -606,13 +617,14 @@
   </div>
 </footer>
 
-<!-- tap any screenshot to see it big. Esc or Close shuts it; the dialog keeps focus -->
+<!-- floating back-to-top button -->
 <a class="totop" href="#top" data-top aria-label="Back to top" title="Back to the top of the page"><svg class="bob" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19.5v-15m0 0-5.5 5.5M12 4.5l5.5 5.5"/></svg></a>
 
+<!-- tap any screenshot to see it big. Esc or Close shuts it; the dialog keeps focus -->
 <div class="lb" id="lb" hidden>
   <div class="lb-back" data-lb-close></div>
   <div class="lb-box" role="dialog" aria-modal="true" aria-label="Screenshot, full size" tabindex="-1">
-    <img id="lb-img" width="620" height="1034" alt="Screenshot shown full size">
+    <img id="lb-img" alt="">
     <p class="lb-cap mono" id="lb-cap"></p>
     <button class="lb-x" type="button" data-lb-close>Close</button>
   </div>

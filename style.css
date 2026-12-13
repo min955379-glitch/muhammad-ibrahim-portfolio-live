@@ -70,7 +70,6 @@ b,strong{font-weight:600}
 /* one tile at three sizes: navy face, one inner highlight, one soft shadow. no reflection. */
 .mi{display:block;flex:0 0 auto;width:24px;height:24px;border-radius:6px;
   filter:drop-shadow(0 2px 5px rgba(16,26,46,.38))}
-.mi-lg{width:48px;height:48px;border-radius:12px}
 .bar.is-day .mi{filter:drop-shadow(0 2px 5px rgba(16,26,46,.2))}
 .brand-name{font-weight:600;letter-spacing:-.01em;font-size:.9375rem}
 .brand-role{display:none}
@@ -132,9 +131,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .bar.is-day .brand,.bar.is-day .nav a{color:var(--ink-2)}
 .bar-act .ib,.bar-act .menu-btn{color:var(--n-ivory)}
 .bar.is-day .bar-act .ib,.bar.is-day .bar-act .menu-btn{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
-.bar.is-day .bar-act .ib:hover,.bar.is-day .bar-act .menu-btn:hover,.bar.is-day a.ib-main:hover{background:var(--n-gold);border-color:transparent;color:var(--night)}
-.bar.is-day a.ib-main{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
-/* the WhatsApp pill stands on gold, not on the bar's ground: its ink stays solid both ways */
+.bar.is-day .bar-act .ib:hover,.bar.is-day .bar-act .menu-btn:hover{background:var(--n-gold);border-color:transparent;color:var(--night)}
 .bar.is-day .brand-name{color:var(--ink)}
 .bar.is-day .nav a:hover,.bar.is-day .nav a.is-now{color:var(--ink)}
 .bar.is-day .menu-btn{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
@@ -154,9 +151,6 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .btn-primary{--btn-bg:var(--accent);--btn-fg:var(--accent-ink);--btn-bd:transparent;box-shadow:0 1px 0 rgba(16,26,46,.14)}
 .btn-primary:hover{--btn-bg:#E4B355}
 .btn-ghost{--btn-bg:transparent}
-.btn-xl{min-height:60px;padding:12px 24px;font-size:1rem;gap:14px;text-align:left}
-.btn-xl b{display:block;font-size:1rem;line-height:1.25}
-.btn-xl small{display:block;font-family:var(--font-mono);font-size:.75rem;font-weight:400;opacity:.8;margin-top:3px}
 .btn-text{--btn-bg:transparent;--btn-bd:transparent;color:var(--ink);gap:7px}
 .btn-text:hover{text-decoration:underline;text-decoration-color:var(--line-2)}
 @media (max-width:519px){
@@ -192,16 +186,24 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .name .w-in{display:inline-block}
 .tagline{margin-top:20px;max-width:32ch;font-size:1.125rem;line-height:1.6;color:rgba(243,237,225,.82)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+@media (max-width:519px){.hero-cta{align-items:flex-start}.hero-cta .btn-text{padding-inline:0}}
 .hero .btn-text{color:var(--n-ivory)}
 .hero .btn-primary{box-shadow:0 12px 28px -14px rgba(214,164,92,.55)}
-@media (max-width:519px){.hero .btn-text{justify-content:center}}
 /* glass, used in two places only: the hero card and nothing else */
 .glass{position:relative;background:rgba(19,30,51,.55);border:1px solid rgba(243,237,225,.14);border-radius:18px;
   box-shadow:0 18px 44px -24px rgba(0,0,0,.72),inset 0 1px 0 rgba(243,237,225,.1);
   -webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%)}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.glass{background:var(--night-2)}}
-.hero-card{padding:20px;display:grid;gap:12px;align-content:start}
-.hc-t{font-family:var(--font-display);font-weight:600;font-size:1.0625rem;color:var(--n-ivory);margin-top:2px}
+.hero-card{padding:0;overflow:hidden;display:grid;gap:0;align-content:start}
+.hero-photo{position:relative;aspect-ratio:4/3.8;overflow:hidden;background:#0B1220}
+.hero-photo::after{content:"";position:absolute;inset:auto 0 0;height:26%;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,rgba(19,30,51,.84))}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;
+  transition:transform 460ms var(--ease-out)}
+.hero-card-body{padding:16px 20px 20px;display:grid;gap:10px;align-content:start}
+.hc-head{display:flex;align-items:center;gap:10px}
+.hc-head .mi{width:28px;height:28px;border-radius:7px}
+.hc-t{font-family:var(--font-display);font-weight:600;font-size:1.0625rem;color:var(--n-ivory);margin-top:0}
 .build-list{display:grid;gap:0}
 .build-list li{font-size:.9375rem;line-height:1.5;color:rgba(243,237,225,.84);padding:9px 0;
   border-top:1px solid rgba(243,237,225,.12);display:flex;gap:9px}
@@ -243,8 +245,8 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .stage :focus-visible{outline:2px solid var(--n-ivory);outline-offset:2px}
 .stage-note{flex:0 0 auto;text-align:center;margin:8px 0 2px;z-index:2;
   font-family:var(--font-mono);font-size:.6875rem;line-height:1.45;letter-spacing:.04em;color:rgba(243,237,225,.78)}
-.work-media,.work-meta,.tile,.tile-b,.svc-body,.col-text,.facts,.grid-2>*,.stage,.row,.dev,.dev img,.diagram{min-width:0}
-.dev{position:relative;display:flex;flex-direction:column;width:auto;height:88%;max-width:100%;min-width:0;min-height:0;
+.work-media,.work-meta,.tile,.tile-b,.svc-body,.col-text,.facts,.grid-2>*,.stage,.row,.dev,.dev img{min-width:0}
+.dev{position:relative;display:flex;flex-direction:column;width:auto;height:91%;max-width:100%;min-width:0;min-height:0;
   aspect-ratio:var(--ar,.5);margin:0;padding:0;text-decoration:none;color:inherit;
   transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
 /* the middle frame is 8% larger at every width: a scale on its bottom edge keeps its
@@ -252,9 +254,10 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
    into the gap instead of being squashed by its own column on a narrow phone. */
 .dev-mid{z-index:3;transform:scale(1.08);transform-origin:bottom center}
 .slot .dev{align-self:end;justify-self:center}
+.stage-row .slot .dev{align-self:center}
 .dev-wide{width:100%;height:auto;max-height:100%;aspect-ratio:auto}
 .dev-wide .scr{flex:0 1 auto;aspect-ratio:var(--ar);height:auto}
-.r48{--ar:.48}.r50{--ar:.5}.r57{--ar:.57}.r59{--ar:.59}.r125{--ar:1.25}.r155{--ar:1.55}.r190{--ar:1.9}
+.r55{--ar:.55}.r50{--ar:.5}.r57{--ar:.57}.r59{--ar:.59}.r125{--ar:1.25}.r155{--ar:1.55}.r190{--ar:1.9}
 /* a wide page inside a narrow window reads from its left edge, the way a browser shows it */
 #more .dev-wide .scr img{object-position:0 0}
 .dev-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;height:clamp(16px,7.5%,26px);
@@ -274,8 +277,8 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 /* one line under the frame, outside its bezel, as wide as the column rather than the phone:
    it wraps instead of trailing off, and two lines are reserved so every frame in the row
    keeps the same height and every label starts on the same line. */
-.cap{display:flex;align-items:flex-end;justify-content:center;justify-self:stretch;min-height:30px;
-  padding-top:3px;text-align:center;line-height:1.3;overflow-wrap:anywhere;
+.cap{display:flex;align-items:center;justify-content:center;justify-self:stretch;min-height:18px;
+  padding-top:5px;text-align:center;line-height:1.3;overflow-wrap:anywhere;
   font-family:var(--font-mono);font-size:.5625rem;letter-spacing:.02em;text-transform:uppercase;
   color:rgba(243,237,225,.74)}
 /* the phone: 8 px of bezel, a camera pill, two thin side buttons, one light edge */
@@ -312,12 +315,6 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .flat .scr{background:none;flex:0 1 auto}
 .flat .scr img{height:100%;object-fit:contain;border-radius:12px;
   box-shadow:0 18px 30px -22px rgba(0,0,0,.9),inset 0 0 0 1px rgba(243,237,225,.14)}
-.diagram{width:100%;height:100%;display:grid;align-items:center;padding:4px;color:var(--n-ivory)}
-.diagram svg{width:100%;height:auto;color:rgba(243,237,225,.8)}
-.ico-card{display:grid;place-items:center;gap:10px;width:100%;height:100%;min-height:0;
-  border:1px dashed rgba(243,237,225,.26);border-radius:12px;color:var(--n-ivory);text-align:center;padding:14px}
-.ico-card .ico{width:34px;height:34px}
-.ico-t{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,237,225,.74)}
 /* ---------- 01 · featured work rows ---------- */
 .work{display:grid;gap:44px}
 .work-item{display:grid;gap:22px;padding-top:56px;border-top:1px solid var(--line)}
@@ -348,7 +345,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mq:hover .mq-row,.mq:focus-within .mq-row{animation-play-state:paused}
 .mq-row span{padding-right:22px;font-family:var(--font-mono);font-size:.8125rem;letter-spacing:.18em;
   color:rgba(243,237,225,.72);white-space:nowrap}
-.mq-row span[aria-hidden]{color:var(--n-gold);opacity:.6}
+.mq-row .mq-sep{color:var(--n-gold);opacity:.6}
 @keyframes mq-run{to{transform:translate3d(-50%,0,0)}}
 /* ---------- 02 · more work: two across, then one ---------- */
 .grid-2{display:grid;gap:22px}
@@ -365,7 +362,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
   min-height:calc(2 * 1.55 * .875rem);margin-top:0}
 .tile-row{margin-top:10px}
 .tile-row .status{margin-top:0}
-.tile-btns{margin-top:auto;padding-top:12px}
+.tile-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
 .tile .tags{margin-top:12px}
 /* ---------- 03 · services ---------- */
 .services{display:grid;gap:0;border-top:1px solid var(--line)}
@@ -417,8 +414,7 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 #contact.band{padding:72px 0 48px}
 .band-contact .shead h2{color:var(--n-ivory)}
 .band-contact .sintro{color:rgba(243,237,225,.8)}
-.contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-.contact-cta{margin-top:8px}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .contact-cta .ib{box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
 /* the one line under the icons: a real 48 px target for the address, and the phone
    number on the same baseline, without the line growing a block of padding around it */
@@ -482,6 +478,13 @@ body.lb-open{overflow:hidden}
 @media (min-width:600px){
   .how{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (min-width:600px) and (max-width:1023.98px){
+  .hero-card{grid-template-columns:minmax(190px,235px) minmax(0,1fr);align-items:stretch}
+  .hero-photo{aspect-ratio:auto;min-height:240px;height:100%}
+  .hero-photo::after{inset:0 0 0 auto;width:28%;height:auto;
+    background:linear-gradient(to right,transparent,rgba(19,30,51,.88))}
+  .hero-card-body{padding:20px 22px;align-content:center}
+}
 @media (min-width:768px){
   /* the links go inline at 920, where the row has room for them and the two icon buttons */
   :root{--pad:32px;--bar-h:64px}
@@ -518,9 +521,13 @@ body.lb-open{overflow:hidden}
   .two-col{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:start}
   .facts li{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:baseline;
     gap:0 18px;padding:2px 0 16px}
-  .hero-in{grid-template-columns:minmax(0,1.25fr) minmax(290px,.75fr);align-items:end;gap:52px}
-  .hero-card{padding:24px}
-  .proof{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .band.hero{padding:calc(var(--bar-h) + 32px) 0 32px}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(290px,350px);align-items:center;gap:48px}
+  .hero-card{padding:0;grid-template-columns:1fr}
+  .hero-photo{aspect-ratio:4/3.35}
+  .hero-card-body{padding:14px 18px 16px;gap:8px}
+  .hero-card .build-list li{padding:7px 0;font-size:.875rem}
+  .proof{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
 }
 @media (min-width:1280px){
   :root{--pad:40px}
@@ -550,9 +557,10 @@ body.lb-open{overflow:hidden}
   .js .hero .tagline{animation:rise 480ms var(--ease-out) 250ms both}
   .js .hero .hero-cta{animation:rise 460ms var(--ease-out) 320ms both}
   .js .hero .hero-card{animation:rise 500ms var(--ease-out) 390ms both}
-  .js .shead .num,.js .shead h2,.js .shead .sintro{animation:rise 560ms var(--ease-out) both}
-  .js .shead h2{animation-delay:80ms}
-  .js .shead .sintro{animation-delay:160ms}
+  .js .shead .num,.js .shead h2,.js .shead .sintro{opacity:0;transform:translateY(12px)}
+  .js .shead.in .num,.js .shead.in h2,.js .shead.in .sintro{animation:rise 560ms var(--ease-out) both}
+  .js .shead.in h2{animation-delay:80ms}
+  .js .shead.in .sintro{animation-delay:160ms}
 }
 @keyframes word-rise{from{transform:translateY(112%)}to{transform:translateY(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -592,15 +600,18 @@ body.lb-open{overflow:hidden}
   .services li:hover .svc-ico{border-color:var(--line-2)}
   .stage-flat:hover .dev img,.stage-row:hover .dev img{transform:scale(1.012)}
   .dev img{transition:transform 420ms var(--ease-out)}
+  .hero-card:hover .hero-photo img{transform:scale(1.025)}
 }
 /* lite mode: the cheap version of the same page, structure intact */
-html.lite .hero-bg,html.lite .mq-row,html.lite .name .w-in,html.lite .shead .num,html.lite .shead h2,html.lite .shead .sintro{animation:none!important}
+html.lite .hero-bg,html.lite .mq-row,html.lite .name .w-in{animation:none!important}
+html.lite .shead .num,html.lite .shead h2,html.lite .shead .sintro{opacity:1;transform:none;animation:none!important}
 html.lite .hero-spot,html.lite .cur-dot,html.lite .cur-ring{display:none}
 html.lite .bar,html.lite .glass{background:rgba(11,18,32,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
 html.lite .bar.is-day{background:rgba(246,241,231,.97);color:var(--ink)}
 html.lite .progress{display:none}
 html.lite .reveal{opacity:1;transform:none}
-html.lite .dev,html.lite .dev img{transition:none}
+html.lite .dev,html.lite .dev img,html.lite .hero-photo img{transition:none}
+html.lite .hero-card:hover .hero-photo img{transform:none}
 html.lite .bob{animation:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -608,14 +619,86 @@ html.lite .bob{animation:none}
   .hero-spot,.cur-dot,.cur-ring{display:none}
   .progress{display:none}
   .reveal,.name .word,.name .w-in,.shead .num,.shead h2,.shead .sintro{opacity:1;transform:none;animation:none!important}
-  .dev,.dev img,.tile,.how li{transition:none!important}
+  .dev,.dev img,.tile,.how li,.hero-photo img{transition:none!important}
+  .hero-card:hover .hero-photo img{transform:none!important}
   .totop,.totop.is-on{transition:none!important}
 }
 /* ---------- small phones ---------- */
 /* under 920 the row never fits: the sheet and its button cover every one of those widths */
 @media (max-width:919.98px){
   .menu-btn{display:inline-flex}
-  /* the section links fold into a sheet under the bar: same links, same anchors */ .nav-list{position:fixed;left:0;right:0;top:var(--bar-h);z-index:39;display:grid;gap:2px; padding:8px 14px 16px;background:#0B1220;border-bottom:1px solid rgba(243,237,225,.16); transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none} body.menu-open .nav-list{transform:none;opacity:1;visibility:visible;pointer-events:auto} /* the bar's backdrop-filter group eats the background of anything that spills out of thebar's own box, so the sheet gets a solid bar while it is open */ body.menu-open .bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0B1220} @media (prefers-reduced-motion: no-preference){ .nav-list{transition:transform 240ms var(--ease-out),opacity 160ms linear,visibility 0s 240ms} body.menu-open .nav-list{transition:transform 240ms var(--ease-out),opacity 160ms linear,visibility 0s} } body.menu-open .nav-list a{display:flex;width:100%;min-height:48px;padding:0 12px;border-radius:9px; font-size:1rem;color:rgba(243,237,225,.86);background:rgba(243,237,225,.06)} body.menu-open .nav-list a:active,body.menu-open .nav-list a:focus-visible{background:rgba(243,237,225,.12)} body.menu-open .nav-list a.is-now{color:var(--n-ivory);background:rgba(243,237,225,.1)} body.menu-open .nav-list a::after{display:none}
+  /* the section links fold into a sheet under the bar: same links, same anchors.
+     it inherits the bar's row height and follows the page's left and right padding */
+  .nav-list{
+    position:fixed;
+    left:0;
+    right:0;
+    top:var(--bar-h);
+    z-index:39;
+    display:grid;
+    gap:2px;
+    padding:8px var(--pad) 16px;
+    background:#0B1220;
+    border-bottom:1px solid rgba(243,237,225,.16);
+    transform:translateY(-8px);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  body.menu-open .nav-list{
+    transform:none;
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+  }
+  /* the bar's backdrop-filter group eats the background of anything that spills out of the bar's own box,
+     so the sheet gets a solid dark bar while it is open (even over light sections and in lite mode) */
+  body.menu-open .bar,
+  body.menu-open .bar.is-day,
+  html.lite body.menu-open .bar.is-day{
+    background:#0B1220;
+    border-bottom-color:rgba(243,237,225,.16);
+    color:var(--n-ivory);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  body.menu-open .bar.is-day .brand,
+  body.menu-open .bar.is-day .brand-name{color:var(--n-ivory)}
+  body.menu-open .bar.is-day .brand-role{color:rgba(243,237,225,.82);border-left-color:rgba(243,237,225,.24)}
+  body.menu-open .bar.is-day .bar-act .ib,
+  body.menu-open .bar.is-day .bar-act .menu-btn{
+    background:rgba(243,237,225,.1);
+    border-color:rgba(243,237,225,.22);
+    color:var(--n-ivory);
+  }
+  body.menu-open .bar.is-day .bar-act .ib:hover,
+  body.menu-open .bar.is-day .bar-act .menu-btn:hover{
+    background:var(--n-gold);
+    border-color:transparent;
+    color:var(--night);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .nav-list{transition:transform 240ms var(--ease-out),opacity 160ms linear,visibility 0s 240ms}
+    body.menu-open .nav-list{transition:transform 240ms var(--ease-out),opacity 160ms linear,visibility 0s}
+  }
+  .nav-list a{
+    display:flex;
+    width:100%;
+    min-height:48px;
+    padding:0 12px;
+    border-radius:9px;
+    font-size:1rem;
+    color:rgba(243,237,225,.86);
+    background:rgba(243,237,225,.06);
+  }
+  .bar.is-day .nav .nav-list a{color:rgba(243,237,225,.86)}
+  .nav-list a:active,.nav-list a:focus-visible{background:rgba(243,237,225,.12)}
+  .nav-list a.is-now,.bar.is-day .nav .nav-list a.is-now{
+    color:var(--n-ivory);
+    background:rgba(243,237,225,.1);
+  }
+  .bar.is-day .nav .nav-list a:hover{color:var(--n-ivory)}
+  .nav-list a::after{display:none}
 }
 @media (max-width:599px){
   .foot-in{flex-direction:column;justify-content:center;text-align:center}
@@ -641,8 +724,8 @@ html.lite .bob{animation:none}
 @media (max-width:374px){
   :root{--pad:16px}
   .btn{padding:0 15px}
-  .dots{display:none}
-  .dev-bar{justify-content:center}
+  .dots{gap:3px}
+  .dots i{width:4px;height:4px}
 }
 
 /* one row of bar: measured 838 px of brand + six links + two icon buttons + gaps.
@@ -650,9 +733,4 @@ html.lite .bob{animation:none}
    so all three actions stay visible at 320 and nothing has to be dropped. */
 @media (min-width:920px){
   .nav a{display:inline-flex}
-}
-/* the sheet is the bar's own list, so it inherits the bar's row height and follows the
-   page's left and right padding: its links start where the sections' text starts */
-@media (max-width:919.98px){
-  .nav-list{padding:8px var(--pad) 16px}
 }
